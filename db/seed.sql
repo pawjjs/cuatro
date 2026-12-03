@@ -1,3 +1,3 @@
-INSERT INTO books (name) VALUES
+INSERT INTO players (name) VALUES
 ('Test1'),
 ('Test2')
