@@ -28,6 +28,8 @@ app.use(express.json());
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
+const frontendPath = path.join(import.meta.dirname, "dist");
+app.use(express.static(frontendPath));
 
 const port = 3000;
 
@@ -68,20 +70,13 @@ let lobbies = new Map();
 // Routing na Lobby
 app.use("/lobby", lobbyRouter);
 
-// Tymczasowy (?) routing w index.js
-// GET: Index
-app.get("/", (req, res) => {
-  res.sendFile(
-    path.join(import.meta.dirname, "index.html")
-  );
-});
 // GET: Logowanie
 app.get("/login", (req, res) => {
-  res.send("STRONA LOGOWANIA")
+  res.sendFile(path.join(frontendPath, "index.html"));
 })
 // GET: Rejestracja
 app.get("/register", (req, res) => {
-  res.send("STRONA REJESTRACJI")
+  res.sendFile(path.join(frontendPath, "index.html"));
 })
 
 
@@ -96,12 +91,6 @@ wss.on("connection", (client) => {
     console.log(msg)
   })
 })
-
-
-const ws = new WebSocket("ws://localhost:3000");
-
-ws.onopen = () => console.log("hello");
-ws.onmessage = (event) => console.log(event.data);
 
 
 server.listen(port, () => {
