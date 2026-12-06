@@ -9,14 +9,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { openDatabase } from './db.js'
 
-const db = openDatabase()
+// const db = openDatabase()
 
-const allBooks = db.prepare(
-  'SELECT * FROM books'
-).all();
-console.table(allBooks)
+// const allBooks = db.prepare(
+//   'SELECT * FROM books'
+// ).all();
+// console.table(allBooks)
 
-db.close()
+// db.close()
 
 // Routery
 import lobbyRouter from "./routes/lobby.js"
@@ -34,7 +34,7 @@ app.use(express.static(frontendPath));
 const port = 3000;
 
 const swaggerSpec = swaggerJsdoc({
-  definition: {
+  swaggerDefinition: {
     openapi: "3.2.1",
     info: {
       title: "Lobby API",
