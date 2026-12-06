@@ -45,7 +45,7 @@ export class Lobby {
 router.get("/", (req, res) => {
     console.log("GET: lobby - ", import.meta.dirname)
     res.sendFile(
-        path.join(import.meta.dirname, "lobby.html")
+        path.join(import.meta.dirname, "..", "dist", "index.html")
     );
 })
 
@@ -98,7 +98,7 @@ router.post("/create/", (req, res) => {
  */
 router.get("/create", (req, res) => {
     res.sendFile(
-        path.join(import.meta.dirname, "lobby.html")
+        path.join(import.meta.dirname, "..", "dist", "index.html")
     );
 })
 
