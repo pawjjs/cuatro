@@ -66,11 +66,14 @@ let lobbies = new Map();
 
 
 // Routing
-app.use(express.static(frontendPath))
 
-app.use((req, res) => {
-  res.sendFile(path.join(frontendPath, "index.html"))
-})
+app.get("/api/ping", (req, res) => {
+  res.json({ message: "Backend dziala z Vue" });
+});
+
+app.get("/api", (req, res) => {
+  res.status(404).json({ error: "Endpoint nie istnieje" });
+});
 
 // Routing na Lobby
 app.use("/lobby", lobbyRouter);
@@ -84,9 +87,11 @@ app.get("/register", (req, res) => {
   res.sendFile(path.join(frontendPath, "index.html"));
 })
 
-app.get("/api/ping", (req, res) => {
-  res.json({ ok: true, message: "Backend żyje i gada z Vue" });
-});
+app.use(express.static(frontendPath))
+
+app.use((req, res) => {
+  res.sendFile(path.join(frontendPath, "index.html"))
+})
 
 // WSS on...
 wss.on("connection", (client) => {
