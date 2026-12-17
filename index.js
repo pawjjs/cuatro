@@ -35,7 +35,7 @@ const port = 3000;
 
 const swaggerSpec = swaggerJsdoc({
   swaggerDefinition: {
-    openapi: "3.2.1",
+    openapi: "3.1.0",
     info: {
       title: "Lobby API",
       version: "1.0.0",
