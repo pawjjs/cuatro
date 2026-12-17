@@ -19,12 +19,19 @@ CREATE TABLE IF NOT EXISTS lobbies (
   max_players INTEGER NOT NULL DEFAULT 10 CHECK (max_players BETWEEN 2 AND 10),
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (host_id) REFERENCES players(id) ON DELETE SET NULL
+
+);
+CREATE TABLE IF NOT EXISTS lobby_players (
+    lobby_id TEXT NOT NULL,
+    player_id INTEGER NOT NULL,
+    PRIMARY KEY (lobby_id, player_id),
+    FOREIGN KEY (lobby_id) REFERENCES lobbies(id) ON DELETE CASCADE,
+    FOREIGN KEY (player_id) REFERENCES players(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS games (
   id TEXT PRIMARY KEY,
   lobby_id TEXT,
-  status TEXT NOT NULL DEFAULT 'in_progress' CHECK (status IN ('waiting', 'in_progress', 'finished')),
   winner_id INTEGER,
   started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   finished_at DATETIME,
