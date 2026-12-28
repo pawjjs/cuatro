@@ -2,11 +2,10 @@ import { Router } from "express";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import Game from "../logic/game.js";
+import Player from "../logic/player.js";
+import { lobbies } from "../index.js";
 
 const router = Router();
-// router.get("/", (req, res) => {
-//
-// });
 
 
 // Klasa lobby
@@ -27,6 +26,7 @@ export class Lobby {
 }
 
 
+
 // Endpointy
 // GET: Strona z listą lobby
 /**
@@ -44,9 +44,9 @@ export class Lobby {
  */
 router.get("/", (req, res) => {
     console.log("GET: lobby - ", import.meta.dirname)
-    res.sendFile(
-        path.join(import.meta.dirname, "..", "dist", "index.html")
-    );
+    // res.sendFile(
+    //     path.join(import.meta.dirname, "..", "index.html")
+    // );
 })
 
 // POST: Utworzenie nowego lobby
@@ -66,9 +66,17 @@ router.get("/", (req, res) => {
 router.post("/create/", (req, res) => {
     console.log("POST: lobby - ", import.meta.dirname)
 
-    // const lobby_name = req.params.name
-    // let lobby = new Lobby(lobby_name)
+    // Lobby testowe
+    const host_id = 2137;
+    let lobby = new Lobby("TESTOWE_LOBBY", new Player(host_id, "TESTOWY_GRACZ"), host_id);
 
+    lobbies.set(lobby.lobby_id, lobby);
+
+    console.log("UTWORZONO LOBBY O ID: " + lobby.lobby_id)
+    console.log("LICZBA LOBBY: " + lobbies.size)
+    res.send("UTWORZONO LOBBY O ID: " + lobby.lobby_id)
+
+    // const lobby_name = req.params.name
     
     // res.sendFile(
     //     path.join(import.meta.dirname, "lobby.html")
@@ -96,9 +104,9 @@ router.post("/create/", (req, res) => {
  *          '400':
  *              description: Lobby nie znaleziono
  */
-router.get("/create", (req, res) => {
+router.get("/:id", (req, res) => {
     res.sendFile(
-        path.join(import.meta.dirname, "..", "dist", "index.html")
+        path.join(import.meta.dirname, "..", "index.html")
     );
 })
 

@@ -1,16 +1,15 @@
 <script setup>
+function createLobby() {
+  fetch("/lobby/create", {method: "POST"})
+  alert("WCIŚNIĘTO PRZYCISK DO TWORZENIA LOBBY")
+}
 
 </script>
 
 <template>
-  <div class="greetings">
-    <h1></h1>
-    <h3>
-      You’ve successfully created a project with
-      <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> +
-      <a href="https://vuejs.org/" target="_blank" rel="noopener">Vue 3</a>.
-    </h3>
-  </div>
+  <h1>GRA TESTOWA</h1>
+  <h2>UTWÓRZ NOWE LOBBY</h2>
+  <button @click="createLobby">Utwórz</button>
 </template>
 
 <style>

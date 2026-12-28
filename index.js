@@ -28,7 +28,7 @@ app.use(express.json());
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
-const frontendPath = path.join(import.meta.dirname, "dist");
+const frontendPath = path.join(import.meta.dirname);
 app.use(express.static(frontendPath));
 
 const port = 3000;
@@ -60,7 +60,7 @@ app.use(
 // Mapa zalogowanych graczy (w tym guestów bez założonego konta)
 let players = new Map();
 // Mapa aktywnych lobby
-let lobbies = new Map();
+export let lobbies = new Map();
 
 
 
