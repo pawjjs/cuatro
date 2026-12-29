@@ -37,6 +37,8 @@ export default class Game {
                 // Dodanie karty do stosu
                 this.drawPile.push(new_card)
             }
+            // Tutaj: tworzenie po 2 karty dla każdej specjalnej
+            // Tutaj: tworzenie czarnych kart
         }
 
         // Tasowanie
@@ -78,7 +80,7 @@ export default class Game {
                 this.discardPile.push(card);
                 break;
             }
-
+            
             i++;
         }
     }
@@ -103,14 +105,17 @@ export default class Game {
     }
 
     // Sprawdzenie czy dana karta jest prawidłowa/czy można ją zagrać
+    // Używana w playCard() oraz przy wyświetlaniu kart możliwych do zagrania (??? to może być pętla przez karty w decku gracza ???)
     checkCardValid(new_card) {
-        // Dana karta musi mieć ten sam kolor albo numer co ostatnio zagrana karta
         last_played_card = this.getLastPlayedCard();
+        
+        // Dana karta musi mieć ten sam kolor albo numer co ostatnio zagrana karta
         if ((new_card.color === last_played_card.color) || (new_card.value === last_played_card.value)) {
             return true
         }
 
         // ??? sprawdzenie specjalnych kart tutaj ???
+
 
         return false
     }
@@ -118,5 +123,10 @@ export default class Game {
     // Zwrócenie ostatnio zagranej karty, czyli tej na górze stosu zagranych kart
     getLastPlayedCard() {
         return this.discardPile[-1]
+    }
+
+    // Zwrócenie następnej karty górze stosu kart do doboru
+    getNextDrawCard() {
+        return this.drawPile[-1]
     }
 }

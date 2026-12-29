@@ -24,8 +24,7 @@
   "dependencies": {
     "bcrypt": "^6.0.0",
     "express": "^5.3.0",
-    "express-session": "^1.19.0",
-    "swagger-jsdoc": "^1.2.1",
+    "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "vue": "^3.5.42",
     "ws": "^8.22.1",
