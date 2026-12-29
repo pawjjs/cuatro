@@ -3,7 +3,8 @@ import { randomUUID } from "node:crypto";
 import path from "node:path";
 import Game from "../logic/game.js";
 import Player from "../logic/player.js";
-import { lobbies } from "../index.js";
+import { players, lobbies } from "../index.js";
+import { type } from "node:os";
 
 const router = Router();
 
@@ -68,14 +69,16 @@ router.get("/", (req, res) => {
 router.post("/create/", (req, res) => {
     console.log("POST: lobby - ", import.meta.dirname)
 
-    // Lobby testowe
+    // Gracz testowy
     const host_id = 2137;
-    let lobby = new Lobby("TESTOWE_LOBBY", new Player(host_id, "TESTOWY_GRACZ"), host_id);
+    let player = new Player(host_id, "TESTOWY_GRACZ");
+    players.set(host_id, player);
 
+    // Lobby testowe
+    let lobby = new Lobby("TESTOWE LOBBY", player, host_id);
     lobbies.set(lobby.lobby_id, lobby);
 
-    console.log("UTWORZONO LOBBY O ID: " + lobby.lobby_id)
-    console.log("LICZBA LOBBY: " + lobbies.size)
+
     res.send("UTWORZONO LOBBY O ID: " + lobby.lobby_id)
     
     // res.sendFile(
@@ -151,34 +154,62 @@ router.post("/:id/start", (req, res) => {
     // );
 })
 
-// POST: Dołączanie do danego lobby
+// POST: Dołączanie danego gracza do danego lobby
 /**
  * @openapi
- * /lobby/{id}/join:
+ * /lobby/{lobby_id}/join:
  *  post:
- *      summary: Dołączenie gracza do danego Lobby
+ *      summary: Dołączenie danego gracza do danego Lobby
  *      tags:
  *          - Lobby
  *      parameters:
- *          - name: id
+ *          - name: lobby_id
  *            in: path
  *            required: true
  *            schema:
  *                type: string
  *            description: ID danego Lobby
+ *      requestBody:
+ *          description:
+ *          required: true
+ *          content:
+ *              application/json:
+ *                  schema:
+ *                      type: object
+ *                      properties:
+ *                          player_id:
+ *                              type: integer
  *      responses:
  *          '200':
- *              description: Dołączenie do lobby
+ *              description: Dołączono gracza do Lobby
  *          '400':
- *              description: Lobby nie znaleziono
+ *              description: Nie znaleziono danego Lobby albo gracza
  */
-router.post("/:id/join", (req, res) => {
-    const id = req.params.id;
-    const lobby = lobbies.get(id)
+router.post("/:lobby_id/join", (req, res) => {
+    const lobby_id = req.params.lobby_id;
+    const player_id = req.body.player_id;
 
-    // res.sendFile(
-    //     path.join(import.meta.dirname, "lobby.html")
-    // );
+    // Podane id lobby musi być w liście istniejących Lobby
+    const lobby = lobbies.get(lobby_id);
+    if (!lobby)
+        res.status(404).send("Nie znaleziono danego Lobby.");
+
+    // Podane id gracza musi być w liście zalogowanych graczy
+    const player = players.get(player_id);
+    console.log("PLAYER ID: " + player_id)
+    console.log("PLAYER: " + player)
+    if (!player)
+        res.status(404).send("Nie znaleziono danego gracza.");
+
+
+    // UWAGA: requestBody zakłada że ID gracza to int, ale trzeba będzie to zmienić jeśli ID gracza będzie innym typem
+    // w bazie danych. Zależy w jaki sposób generujemy ID gracza, zakładam że to będzie z randomUUID() przy rejestracji, czyli string(?)
+
+
+    res.json(
+        lobby,
+        player
+    );
 })
 
 // POST: Zagranie karty przez gracza
@@ -280,12 +311,18 @@ router.post("/:id/take", (req, res) => {
  *      tags:
  *          - Lobby
  *      parameters:
- *          - name: id
+ *          - name: lobby_id
  *            in: path
  *            required: true
  *            schema:
  *                type: string
  *            description: ID danego Lobby
+ *          - name: player_id
+ *            in: path
+ *            required: true
+ *            schema:
+ *                type: string
+ *            description: ID danego gracza
  *      responses:
  *          '200':
  *              description: Opuszczenie danego Lobbythis in
@@ -293,9 +330,24 @@ router.post("/:id/take", (req, res) => {
  *              description: Lobby nie znaleziono
  */
 router.post("/:id/leave", (req, res) => {
-    const id = req.params.id;
-    const lobby = lobbies.get(id)
+    const lobby_id = req.params.lobby_id;
+    const player_id = req.params.player_id;
+    const lobby = lobbies.get(lobby_id)
+    const player = players.get(player_id)
 
+    // Podane id lobby musi być w liście istniejących Lobby
+    if ((lobbies.has(lobby_id)) == false)
+        res.status(404);
+
+    // Podane id gracza musi być w liście graczy danego Lobby    
+    if (lobby.players.has(player_id) == false)
+        res.status(404);
+
+
+    res.json(
+        lobbies.get(lobby_id),
+        players.get(player_id)
+    );
     // res.sendFile(
     //     path.join(import.meta.dirname, "lobby.html")
     // );

@@ -9,7 +9,9 @@ function createLobby() {
 <template>
   <h1>GRA TESTOWA</h1>
   <h2>UTWÓRZ NOWE LOBBY</h2>
-  <button @click="createLobby">Utwórz</button>
+  <button @click="createLobby">Utwórz lobby</button>
+
+
 </template>
 
 <style>

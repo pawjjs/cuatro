@@ -9,6 +9,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { openDatabase } from './db.js'
 
+import { Lobby } from "./routes/lobby.js";
+
 // const db = openDatabase()
 
 // const allBooks = db.prepare(
@@ -20,6 +22,7 @@ import { openDatabase } from './db.js'
 
 // Routery
 import lobbyRouter from "./routes/lobby.js"
+import Player from "./logic/player.js";
 
 
 // Serwer; express, http, WebSocket
@@ -58,10 +61,16 @@ app.use(
 
 
 // Mapa zalogowanych graczy (w tym guestów bez założonego konta)
-let players = new Map();
+export let players = new Map();
 // Mapa aktywnych lobby
 export let lobbies = new Map();
 
+// Domyślne lobby i gracz do testów
+let default_test_player = new Player(1, "DOMYŚLNY GRACZ TESTOWY")
+players.set(default_test_player.id, default_test_player)
+let default_test_lobby = new Lobby("DOMYŚLNE_LOBBY_TESTOWE", default_test_player, 1);
+default_test_lobby.lobby_id = "1"
+lobbies.set(default_test_lobby.lobby_id, default_test_lobby)
 
 
 
