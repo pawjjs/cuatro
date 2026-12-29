@@ -28,7 +28,7 @@ export class Lobby {
 
 
 // Endpointy
-// GET: Strona z listą lobby
+// GET: Strona z listą Lobby
 /**
  * @openapi
  * /lobby:
@@ -40,18 +40,18 @@ export class Lobby {
  *          '200':
  *              description: Lista Lobby
  *          '400':
- *              description: Lobby nie znaleziono
+ *              description: Nie znaleziono żadnego Lobby
  */
 router.get("/", (req, res) => {
     console.log("GET: lobby - ", import.meta.dirname);
 
-    // Zwraca info o wszystkich lobby jako JSON
+    // Zwraca info o wszystkich Lobby jako JSON
     res.json(
         [...lobbies.values()]
     );
 })
 
-// POST: Utworzenie nowego lobby
+// POST: Utworzenie nowego Lobby
 /**
  * @openapi
  * /lobby/create:
@@ -61,9 +61,9 @@ router.get("/", (req, res) => {
  *          - Lobby
  *      responses:
  *          '200':
- *              description: Utworzenie nowego lobby
+ *              description: Utworzenie nowego Lobby
  *          '400':
- *              description: Lobby nie znaleziono
+ *              description: Nie udało się utworzyć nowego Lobby
  */
 router.post("/create/", (req, res) => {
     console.log("POST: lobby - ", import.meta.dirname)
@@ -77,15 +77,13 @@ router.post("/create/", (req, res) => {
     console.log("UTWORZONO LOBBY O ID: " + lobby.lobby_id)
     console.log("LICZBA LOBBY: " + lobbies.size)
     res.send("UTWORZONO LOBBY O ID: " + lobby.lobby_id)
-
-    // const lobby_name = req.params.name
     
     // res.sendFile(
     //     path.join(import.meta.dirname, "lobby.html")
     // );
 })
 
-// GET: Strona danego lobby
+// GET: zwraca dane Lobby o podanym ID
 /**
  * @openapi
  * /lobby/{id}:
@@ -104,12 +102,19 @@ router.post("/create/", (req, res) => {
  *          '200':
  *              description: Strona Lobby
  *          '400':
- *              description: Lobby nie znaleziono
+ *              description: Nie znaleziono danego Lobby
  */
 router.get("/:id", (req, res) => {
-    res.sendFile(
-        path.join(import.meta.dirname, "..", "index.html")
-    );
+    const req_id = req.params.id;
+
+    // Jeśli ID nie ma w lobbies, zwraca błąd 404
+    if ((lobbies.has(req_id)) == false)
+        // console.log("id " + req_id + " nie ma w lobbies")
+        res.status(404);
+
+    res.json(
+        lobbies.get(req_id)
+    )
 })
 
 // POST: Rozpoczęcie gry w lobby
@@ -138,7 +143,7 @@ router.post("/:id/start", (req, res) => {
     const lobby = lobbies.get(id)
 
     // Rozpoczęcie gry przez lobby
-    lobby.startGame();
+    lobby.startLobbyGame();
 
 
     // res.sendFile(
@@ -283,7 +288,7 @@ router.post("/:id/take", (req, res) => {
  *            description: ID danego Lobby
  *      responses:
  *          '200':
- *              description: Opuszczenie danego Lobby
+ *              description: Opuszczenie danego Lobbythis in
  *          '400':
  *              description: Lobby nie znaleziono
  */
