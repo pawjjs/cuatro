@@ -43,10 +43,12 @@ export class Lobby {
  *              description: Lobby nie znaleziono
  */
 router.get("/", (req, res) => {
-    console.log("GET: lobby - ", import.meta.dirname)
-    // res.sendFile(
-    //     path.join(import.meta.dirname, "..", "index.html")
-    // );
+    console.log("GET: lobby - ", import.meta.dirname);
+
+    // Zwraca info o wszystkich lobby jako JSON
+    res.json(
+        [...lobbies.values()]
+    );
 })
 
 // POST: Utworzenie nowego lobby
